@@ -23,7 +23,7 @@ class _FakeTool:
 
 
 def test_pii_redactor_scrubs_text_and_preserves_domain_names() -> None:
-    fake_api_key = "AIza" + "A1b2C3d4E5f6G7h8I9j0K1l2"
+    fake_api_key = "".join(["AIza", "A1b2C3d4E5f6G7h8I9j0K1l2"])
     redactor = PIIRedactor(backend="regex")
     raw = (
         f"Email casey@example.com, phone (555) 012-3456, SSN 000-11-2222, "

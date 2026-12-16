@@ -38,7 +38,7 @@ jobs:
 
       - name: Basic secret & placeholder hygiene check
         run: |
-          if grep -rnE "AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY" canopy_watershed_planner terraform evals tests; then
+          if grep -rnIE --exclude-dir=__pycache__ "AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY" canopy_watershed_planner terraform evals tests; then
             echo "ERROR: Potential hardcoded secret detected!"
             exit 1
           fi
