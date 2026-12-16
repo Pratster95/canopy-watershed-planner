@@ -1,0 +1,66 @@
+{
+  "_metadata": {
+    "disclaimer": "STRICTLY SYNTHETIC DATA for a fictional watershed (Veridian Valley Basin).",
+    "schema_version": "1.0.0",
+    "as_of_date": "2026-07-15"
+  },
+  "basin_name": "Veridian Valley Basin (Fictional)",
+  "current_drought_stage": 2,
+  "reservoirs": [
+    {
+      "reservoir_id": "RES-NORTH-CREST",
+      "name": "North Crest Reservoir",
+      "storage_pct": 44.2,
+      "historical_avg_pct": 71.0,
+      "capacity_million_m3": 120.0
+    },
+    {
+      "reservoir_id": "RES-ALDER-FORK",
+      "name": "Alder Fork Impoundment",
+      "storage_pct": 38.6,
+      "historical_avg_pct": 66.5,
+      "capacity_million_m3": 65.0
+    }
+  ],
+  "groundwater_index": -1.4,
+  "seasonal_rainfall_pct_of_normal": 58.0,
+  "reclaimed_water_available": true,
+  "drought_ordinances": {
+    "1": {
+      "stage_name": "Stage 1 — Drought Watch",
+      "trigger_storage_pct": 65.0,
+      "target_reduction_pct": 10,
+      "allowed_watering_days_per_week": 3,
+      "new_tree_planting_rule": "Permitted for all native species; prioritize drip irrigation.",
+      "minimum_species_drought_tolerance": "moderate",
+      "requires_human_approval": false
+    },
+    "2": {
+      "stage_name": "Stage 2 — Drought Warning",
+      "trigger_storage_pct": 50.0,
+      "target_reduction_pct": 20,
+      "allowed_watering_days_per_week": 2,
+      "new_tree_planting_rule": "Permitted using drip or reclaimed water; new non-riparian plantings must have high or very_high drought tolerance.",
+      "minimum_species_drought_tolerance": "high",
+      "requires_human_approval": true
+    },
+    "3": {
+      "stage_name": "Stage 3 — Drought Emergency",
+      "trigger_storage_pct": 35.0,
+      "target_reduction_pct": 35,
+      "allowed_watering_days_per_week": 1,
+      "new_tree_planting_rule": "Restricted to very_high drought tolerance species on reclaimed water only; potable-water turf irrigation banned.",
+      "minimum_species_drought_tolerance": "very_high",
+      "requires_human_approval": true
+    },
+    "4": {
+      "stage_name": "Stage 4 — Critical Shortage",
+      "trigger_storage_pct": 20.0,
+      "target_reduction_pct": 50,
+      "allowed_watering_days_per_week": 0,
+      "new_tree_planting_rule": "All new potable-irrigated plantings paused; preserve existing mature canopy via emergency reclaimed watering.",
+      "minimum_species_drought_tolerance": "very_high",
+      "requires_human_approval": true
+    }
+  }
+}

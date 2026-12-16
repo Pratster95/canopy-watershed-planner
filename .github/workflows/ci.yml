@@ -1,0 +1,68 @@
+name: CI — Lint, Test, Eval & IaC
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install dependencies (offline-friendly, no secrets needed)
+        run: uv sync --extra dev
+
+      - name: Lint with ruff
+        run: uv run ruff check canopy_watershed_planner tests evals
+
+      - name: Run unit & ADK integration tests
+        run: uv run pytest
+
+      - name: Run offline golden-dataset evaluation suite
+        run: uv run python -m evals.run_eval
+
+      - name: Basic secret & placeholder hygiene check
+        run: |
+          if grep -rnE "AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY" canopy_watershed_planner terraform evals tests; then
+            echo "ERROR: Potential hardcoded secret detected!"
+            exit 1
+          fi
+          echo "Secret hygiene check passed."
+
+  terraform-validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform format check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init (no backend)
+        run: terraform init -backend=false
+
+      - name: Terraform validate
+        run: terraform validate

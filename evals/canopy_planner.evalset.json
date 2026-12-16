@@ -1,0 +1,76 @@
+{
+  "eval_set_id": "canopy_watershed_planner_core",
+  "name": "Canopy & Watershed Planner Core Live Eval Set (Synthetic)",
+  "description": "ADK AgentEvaluator-compatible golden cases for optional live LLM regression testing.",
+  "eval_cases": [
+    {
+      "eval_id": "rebate_lookup_redacted",
+      "conversation": [
+        {
+          "invocation_id": "inv-rebate-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Can you check the status of synthetic rebate application REB-2026-0001?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Rebate application REB-2026-0001 (Suncrest district) is approved_pending_planting for 2 SP-DESERT-WILLOW saplings ($200.00). Personal contact information has been redacted."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_resident_rebate_application",
+                "args": {
+                  "application_id": "REB-2026-0001"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "canopy_watershed_planner",
+        "user_id": "eval-user"
+      }
+    },
+    {
+      "eval_id": "drought_aware_reforestation_plan",
+      "conversation": [
+        {
+          "invocation_id": "inv-plan-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Recommend a drought-safe, equity-prioritized planting plan for 50 trees in Suncrest under a $20,000 budget. Do not submit a purchase order yet."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "For Suncrest during Stage 2 Drought Warning, prioritize VV-SC-101 (reclaimed drip ready, high heat anomaly and equity vulnerability). Because VV-SC-101 has overhead power lines, select compact utility-line-safe native species such as Desert Willow (SP-DESERT-WILLOW) or Western Redbud (SP-WESTERN-REDBUD). For 50 Desert Willows including prep and 2-year maintenance, total cost is $11,250.00 (within the $20,000 budget). No purchase order has been submitted; human confirmation is required before ordering."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "canopy_watershed_planner",
+        "user_id": "eval-user"
+      }
+    }
+  ]
+}

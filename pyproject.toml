@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "canopy-watershed-planner"
+version = "0.1.0"
+description = "Multi-agent ADK assistant for synthetic municipal drought management and urban reforestation planning (Agents for Good)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Canopy & Watershed Planner Contributors" }]
+keywords = ["google-adk", "ai-agents", "sustainability", "reforestation", "drought", "agentops"]
+
+dependencies = [
+    "google-adk>=1.14.0",
+    "google-genai>=1.36.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "python-dotenv>=1.0.1",
+    "aiosqlite>=0.20.0",
+    "sqlalchemy>=2.0.35",
+    "opentelemetry-api>=1.27.0",
+    "opentelemetry-sdk>=1.27.0",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-cloud-secret-manager>=2.20.0",
+    "google-cloud-dlp>=3.24.0",
+    "opentelemetry-exporter-gcp-trace>=1.7.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.27.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+]
+eval = [
+    "google-adk[eval]>=1.14.0",
+]
+
+[project.scripts]
+canopy-planner = "canopy_watershed_planner.runner:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["canopy_watershed_planner"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra -q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["canopy_watershed_planner", "evals", "tests"]

@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) and replace with your PERSONAL/SANDBOX GCP project.
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+service_name    = "canopy-watershed-planner"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/canopy-watershed-planner/app:latest"
+use_vertex_ai   = true

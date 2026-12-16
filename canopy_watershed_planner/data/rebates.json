@@ -1,0 +1,50 @@
+{
+  "_metadata": {
+    "disclaimer": "STRICTLY SYNTHETIC TEST RECORDS using RFC-2606 example.com emails and NANP 555-01xx reserved numbers. Exists solely to demonstrate active PII redaction.",
+    "schema_version": "1.0.0"
+  },
+  "applications": [
+    {
+      "application_id": "REB-2026-0001",
+      "applicant_name": "Jordan Exampleton",
+      "applicant_email": "jordan.example@example.com",
+      "applicant_phone": "555-014-8821",
+      "street_address": "742 Evergreen Way",
+      "tax_id_last4": "0001",
+      "district": "Suncrest",
+      "requested_species_id": "SP-DESERT-WILLOW",
+      "quantity": 2,
+      "requested_rebate_usd": 200.0,
+      "status": "approved_pending_planting",
+      "submitted_date": "2026-06-18"
+    },
+    {
+      "application_id": "REB-2026-0002",
+      "applicant_name": "Taylor Placeholder",
+      "applicant_email": "taylor.p@example.org",
+      "applicant_phone": "(555) 019-3304",
+      "street_address": "1185 Sycamore Lane",
+      "tax_id_last4": "0002",
+      "district": "Mesa Flats",
+      "requested_species_id": "SP-BLUE-PALO-VERDE",
+      "quantity": 3,
+      "requested_rebate_usd": 300.0,
+      "status": "under_review",
+      "submitted_date": "2026-07-02"
+    },
+    {
+      "application_id": "REB-2026-0003",
+      "applicant_name": "Morgan Synthetic",
+      "applicant_email": "morgan.s@example.net",
+      "applicant_phone": "+1-555-011-2299",
+      "street_address": "409 Alder Bend Blvd",
+      "tax_id_last4": "0003",
+      "district": "Alder Creek",
+      "requested_species_id": "SP-WESTERN-REDBUD",
+      "quantity": 1,
+      "requested_rebate_usd": 100.0,
+      "status": "disbursed",
+      "submitted_date": "2026-05-11"
+    }
+  ]
+}
